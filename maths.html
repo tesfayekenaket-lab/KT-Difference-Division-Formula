@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> KT Difference Division Formula | Kenaket Tesfaye</title>
+    <style>
+        :root {
+            --neon-blue: #00f2ff;
+            --neon-purple: #bc13fe;
+            --glass: rgba(255, 255, 255, 0.05);
+        }
+
+        body, html {
+            margin: 0; padding: 0;
+            background: #050508;
+            color: white;
+            font-family: 'Poppins', sans-serif;
+            overflow-x: hidden;
+        }
+
+        /* 1. Background Math Graphics */
+        .bg-overlay {
+            position: fixed; inset: 0; z-index: -1;
+            background: radial-gradient(circle at center, #101025 0%, #050508 100%);
+        }
+
+        /* 2. Glow Title & Animation */
+        .title-section {
+            text-align: center;
+            padding-top: 50px;
+            animation: fadeInDown 1.5s ease;
+        }
+
+        .glow-title {
+            font-size: 3.5rem;
+            font-weight: 900;
+            color: #fff;
+            text-shadow: 0 0 20px var(--neon-blue), 0 0 40px var(--neon-purple);
+            margin: 0;
+            animation: pulseGlow 2s infinite alternate;
+        }
+
+        @keyframes pulseGlow {
+            from { text-shadow: 0 0 20px var(--neon-blue); }
+            to { text-shadow: 0 0 40px var(--neon-purple), 0 0 60px var(--neon-blue); }
+        }
+
+        .creator-tag {
+            color: var(--neon-blue);
+            letter-spacing: 5px;
+            font-size: 1.1rem;
+            margin-top: 10px;
+        }
+
+        /* 3. Main Action Buttons */
+        .btn-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 25px;
+            margin-top: 60px;
+        }
+
+        .option-btn {
+            width: 80%;
+            max-width: 500px;
+            padding: 25px;
+            font-size: 1.5rem;
+            font-weight: bold;
+            background: var(--glass);
+            border: 2px solid var(--neon-blue);
+            color: white;
+            border-radius: 20px;
+            cursor: pointer;
+            backdrop-filter: blur(15px);
+            transition: 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .option-btn:hover {
+            transform: scale(1.05) translateY(-5px);
+            background: var(--neon-blue);
+            color: black;
+            box-shadow: 0 0 50px var(--neon-blue);
+        }
+
+        /* 4. Overlays & Content */
+        .overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.95);
+            z-index: 1000;
+            overflow-y: auto;
+            padding: 40px 20px;
+            animation: slideIn 0.5s ease;
+        }
+
+        .content-card {
+            background: rgba(255,255,255,0.03);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 30px;
+            padding: 30px;
+            max-width: 800px;
+            margin: 0 auto 100px;
+        }
+
+        .math-box {
+            background: hsla(174, 100%, 50%, 0);
+            padding: 20px;
+            border-radius: 15px;
+            border-left: 5px solid var(--neon-purple);
+            font-family: 'Courier New', monospace;
+            font-size: 1.4rem;
+            margin: 20px 0;
+            color: var(--neon-blue);
+        }
+
+        /* Voice Button */
+        .voice-btn {
+            background: var(--neon-purple);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 50px;
+            font-weight: bold;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin: 20px auto;
+            transition: 0.3s;
+        }
+        .voice-btn:hover { transform: scale(1.1); box-shadow: 0 0 20px var(--neon-purple); }
+
+        .close-btn {
+            position: fixed; top: 20px; right: 30px;
+            font-size: 2.5rem; color: red; cursor: pointer; z-index: 1100;
+        }
+
+        @keyframes fadeInDown { from { opacity: 0; transform: translateY(-50px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes slideIn { from { transform: translateX(100%); } to { transform: translateX(0); } }
+
+        ul { list-style: none; padding: 0; }
+        li { margin-bottom: 15px; font-size: 1.1rem; line-height: 1.6; }
+        b { color: var(--neon-blue); }
+    </style>
+</head>
+<body>
+
+    <div class="bg-overlay"></div>
+
+    <div id="home-page">
+        <div class="title-section">
+            <h1 class="glow-title"> KT Difference Division Formula</h1>
+            <p class="creator-tag">Created by student KENAKET TESFAYE</p>
+        </div>
+
+        <div class="btn-container">
+            <button class="option-btn" onclick="openOverlay('intro')">1. INTRODUCTION ABOUT THE FORMULA</button>
+            <button class="option-btn" style="border-color: var(--neon-purple);" onclick="openOverlay('examples')">2. LEARN THE FORMULA WITH EXAMPLES</button>
+        </div>
+
+        <div style="text-align:center; margin-top: 50px;">
+            <button class="voice-btn" style="background:none; border: 1px solid white;" onclick="speakIntro()">
+                🔊 Click to hear about this site
+            </button>
+        </div>
+    </div>
+
+    <div id="intro-overlay" class="overlay">
+        <span class="close-btn" onclick="closeOverlay()">×</span>
+        <div class="content-card">
+            <h2 style="color:var(--neon-blue)">🟢 1. Introduction</h2>
+            <p>“Today, I will explain a very important concept in mathematics called the polynomial division. It simplifies complicated expressions.”</p>
+            
+            <h2 style="color:var(--neon-purple)">🟣 2. The Formula</h2>
+            <div class="math-box">q(x) = [f(x) - f(a)] / [x - a]</div>
+
+            <h2 style="color:var(--neon-blue)">🔵 3. Meaning of Each Part</h2>
+            <ul>
+                <li><b>f(x)</b> → it is the original function it depends on x</li>
+                <li><b>f(a)</b> → put a in the function instead of x</li>
+                <li><b>x - a</b> → the difference between two numbers</li>
+                <li><b>f(x) - f(a)</b> → it is the difference between two outputs of the function</li>
+                <li>👉 <b>Change in output ÷ Change in input</b></li>
+            </ul>
+
+            <h2 style="color:#ffeb3b">🟡 4. Simple Real-Life Idea</h2>
+            <p>a car is moving at time a 1 hour it has traveled f(a) 20 km at time x 3 hours it has traveled f(x) 80 km find change in distance f(x)−f(a)=80−20=60 <br> 👉 <b>it traveled 60 km more</b></p>
+
+            <h2 style="color:#f44336">🔴 5. Geometric Meaning</h2>
+            <ul>
+                <li>It gives the <b>slope</b> of a line between two points.</li>
+                <li>That line is called a <b>secant line</b>.</li>
+                <li>👉 “How steep is the graph between two points?”</li>
+            </ul>
+
+            <h2 style="color:var(--neon-blue)">🔥 6. Important Concept</h2>
+            <p>When <b>x gets very close to a</b>, this formula becomes a <b>derivative</b>. It changes from average change → instant change.</p>
+
+            <h2 style="color:var(--neon-purple)">🟣 7. Short Summary</h2>
+            <p>It measures how things change | It is rise over run | It helps find slope | It is the base of calculus.</p>
+
+            <button class="voice-btn" onclick="speakSection1()">🔊 Read Introduction Aloud</button>
+        </div>
+    </div>
+
+    <div id="examples-overlay" class="overlay">
+        <span class="close-btn" onclick="closeOverlay()">×</span>
+        <div class="content-card">
+            <p style="font-style:italic; text-align:center;">"Let's break it into small parts and understand the formula"</p>
+
+            <h2 style="color:var(--neon-blue)">🟢 📘 Example 1: Complex Function</h2>
+            <p><b>Given:</b> f(x) = 4x² + 3x - 2, a = 1</p>
+            <ul>
+                <li><b>Step 1:</b> q(x) = [f(x) - f(a)] / [x - a]</li>
+                <li><b>Step 2: Find f(a):</b> f(1) = 4(1)² + 3(1) - 2 = 5</li>
+                <li><b>Step 3: Substitute:</b> q(x) = [(4x² + 3x - 2) - 5] / [x - 1]</li>
+                <li><b>Simplify:</b> q(x) = [4x² + 3x - 7] / [x - 1]</li>
+                <li><b>Step 4: Factor:</b> 4x² + 3x - 7 = (x - 1)(4x + 7)</li>
+                <li><b>Step 5: Simplify:</b> q(x) = [(x - 1)(4x + 7)] / [x - 1]</li>
+                <li style="color:var(--neon-blue); font-size: 1.5rem;"><b>✅ Final Answer: q(x) = 4x + 7</b></li>
+            </ul>
+
+            <hr style="border:0; border-top:1px solid #333; margin:40px 0;">
+
+            <h2 style="color:var(--neon-blue)">🟢 📘 Example 2: Quadratic Function</h2>
+            <p><b>Given:</b> f(x) = 3x² + 5x - 4, a = 2</p>
+            <ul>
+                <li><b>Step 1:</b> Formula use</li>
+                <li><b>Step 2: Find f(a):</b> f(2) = 3(2)² + 5(2) - 4 = 18</li>
+                <li><b>Step 3: Substitute:</b> q(x) = [(3x² + 5x - 4) - 18] / [x - 2]</li>
+                <li><b>Simplify:</b> q(x) = [3x² + 5x - 22] / [x - 2]</li>
+                <li><b>Step 4: Factor:</b> 3x² + 5x - 22 = (x - 2)(3x + 11)</li>
+                <li><b>Step 5: Cancel:</b> q(x) = 3x + 11</li>
+                <li style="color:var(--neon-blue); font-size: 1.5rem;"><b>✅ Final Answer: q(x) = 3x + 11</b></li>
+            </ul>
+
+            <hr style="border:0; border-top:1px solid #333; margin:40px 0;">
+
+            <h2 style="color:var(--neon-blue)">🟢 📘 Example 3: Negative Case (a = -1)</h2>
+            <p><b>Given:</b> f(x) = 4x² + 3x - 2, a = -1</p>
+            <ul>
+                <li><b>Step 1: Find f(a):</b> f(-1) = 4(-1)² + 3(-1) - 2 = 4 - 3 - 2 = -1</li>
+                <li><b>Step 2: Substitute:</b> q(x) = [(4x² + 3x - 2) - (-1)] / [x - (-1)]</li>
+                <li><b>Simplify:</b> q(x) = [4x² + 3x - 1] / [x + 1]</li>
+                <li><b>Step 3: Divide/Factor:</b> 4x² + 3x - 1 = (x + 1)(4x - 1)</li>
+                <li style="color:var(--neon-blue); font-size: 1.5rem;"><b>✅ Final Answer: q(x) = 4x - 1</b></li>
+            </ul>
+
+            <hr style="border:0; border-top:1px solid #333; margin:40px 0;">
+
+            <h2 style="color:var(--neon-blue)">🟢 📘 Example 4: Fraction Case (a = 1/2)</h2>
+            <p><b>Given:</b> f(x) = 2x + 1, a = 1/2</p>
+            <ul>
+                <li><b>Step 1: Find f(a):</b> f(1/2) = 2(1/2) + 1 = 1 + 1 = 2</li>
+                <li><b>Step 2: Substitute:</b> q(x) = [(2x + 1) - 2] / [x - 1/2]</li>
+                <li><b>Simplify Top:</b> q(x) = [2x - 1] / [x - 1/2]</li>
+                <li><b>Step 3: Multiply top & bottom by 2:</b> q(x) = [2(2x - 1)] / [2x - 1]</li>
+                <li style="color:var(--neon-blue); font-size: 1.5rem;"><b>✅ Final Answer: q(x) = 2</b></li>
+            </ul>
+
+            <hr style="border:0; border-top:1px solid #333; margin:40px 0;">
+
+            <h2 style="color:var(--neon-blue)">🟢 📘 Example 5: Decimal Case (a = 0.5)</h2>
+            <p><b>Given:</b> f(x) = 2x + 1, a = 0.5</p>
+            <ul>
+                <li><b>Step 1: Find f(a):</b> f(0.5) = 2(0.5) + 1 = 2</li>
+                <li><b>Step 2: Substitute:</b> q(x) = [2x + 1 - 2] / [x - 0.5] = [2x - 1] / [x - 0.5]</li>
+                <li><b>Step 3: Factor out 2 from top:</b> 2(x - 0.5) / (x - 0.5)</li>
+                <li style="color:var(--neon-blue); font-size: 1.5rem;"><b>✅ Final Answer: q(x) = 2</b></li>
+            </ul>
+
+            <button class="voice-btn" onclick="speakSection2()">🔊 Explain Examples Aloud</button>
+        </div>
+    </div>
+
+    <script>
+        function openOverlay(id) {
+            document.getElementById(id + '-overlay').style.display = 'block';
+        }
+
+        function closeOverlay() {
+            document.querySelectorAll('.overlay').forEach(o => o.style.display = 'none');
+            window.speechSynthesis.cancel();
+        }
+
+        function speak(text) {
+            window.speechSynthesis.cancel();
+            const utterance = new SpeechSynthesisUtterance(text);
+            utterance.rate = 0.9;
+            window.speechSynthesis.speak(utterance);
+        }
+
+        function speakIntro() {
+            speak("Welcome! This site and the KT Difference Division Formula lesson were created by student Kenaket Tesfaye. Please select an option to start learning.");
+        }
+
+        function speakSection1() {
+            const text = "Today, I will explain a very important concept in mathematics called the polynomial division. It measures change. The formula is f of x minus f of a, divided by x minus a.";
+            speak(text);
+        }
+
+        function speakSection2() {
+            const text = "Let's review the examples. We covered standard functions, negative cases like a equals negative one which gives 4 x minus 1, and fraction or decimal cases where the result simplifies to 2. Each step follows the same rule: substitute, simplify, and factor.";
+            speak(text);
+        }
+    </script>
+</body>
+</html>
